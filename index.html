@@ -350,8 +350,8 @@
     <div class="max-w-6xl mx-auto px-6">
       <div class="fade-in mb-12 sm:mb-16">
         <p class="text-orange-400 font-medium mb-2 tracking-wide uppercase text-sm">Issue Documentation</p>
-        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">Documented Bugs</h2>
-        <p class="text-zinc-400 mt-4 max-w-2xl">Each bug includes screenshots or recordings and detailed reproduction steps to help your engineering team identify and resolve issues quickly.</p>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">Documented Bugs & Issues</h2>
+        <p class="text-zinc-400 mt-4 max-w-2xl">Each bug or issue includes screenshots or recordings and detailed reproduction steps to help your engineering team identify and resolve issues quickly.</p>
       </div>
 
       <div class="space-y-8">
@@ -400,7 +400,7 @@
               <div>
                 <div class="flex items-center gap-3 mb-2">
                   <span class="severity-high text-xs font-medium px-2.5 py-1 rounded-full">Medium Priority</span>
-                  <span class="text-zinc-500 text-sm">BUG-002</span>
+                  <span class="text-zinc-500 text-sm">ISSUE-001</span>
                 </div>
                 <h3 class="text-xl sm:text-2xl font-semibold">Board Angle Inconsistency</h3>
               </div>
@@ -437,38 +437,26 @@
               <div>
                 <div class="flex items-center gap-3 mb-2">
                   <span class="severity-medium text-xs font-medium px-2.5 py-1 rounded-full">Medium Priority</span>
-                  <span class="text-zinc-500 text-sm">BUG-003</span>
+                  <span class="text-zinc-500 text-sm">ISSUE-002</span>
                 </div>
-                <h3 class="text-xl sm:text-2xl font-semibold">Search Filter Reset on Rotation</h3>
+                <h3 class="text-xl sm:text-2xl font-semibold">'Boards' tab leaves you feeling a little lost</h3>
               </div>
             </div>
-            <p class="text-zinc-400 mb-6 leading-relaxed">Applied search filters in the climb library are reset when the device rotates. Users lose their filter configuration and must re-apply all settings.</p>
+            <p class="text-zinc-400 mb-6 leading-relaxed">When you open the 'Boards' tab it shows hundreds of climbing gyms on a map. Most times, the user is going to be selecting their home gym, or one of a few gyms they go to.</p>
             
             <div class="grid md:grid-cols-2 gap-6 mb-6">
+              
               <div>
-                <h4 class="text-sm font-semibold text-zinc-300 mb-3">Steps to Reproduce</h4>
-                <ol class="text-sm text-zinc-500 space-y-2">
-                  <li class="flex gap-2"><span class="text-orange-400 font-medium">1.</span> Open the climb library</li>
-                  <li class="flex gap-2"><span class="text-orange-400 font-medium">2.</span> Apply filters (difficulty, angle, etc.)</li>
-                  <li class="flex gap-2"><span class="text-orange-400 font-medium">3.</span> Rotate device to landscape</li>
-                  <li class="flex gap-2"><span class="text-orange-400 font-medium">4.</span> Observe filters have been cleared</li>
-                </ol>
-              </div>
-              <div>
-                <h4 class="text-sm font-semibold text-zinc-300 mb-3">Expected Behavior</h4>
-                <p class="text-sm text-zinc-500">Filter state should be preserved through configuration changes. ViewModel should retain filter state independent of View lifecycle.</p>
+                <h4 class="text-sm font-semibold text-zinc-300 mb-3">Suggested Behavior</h4>
+                <p class="text-sm text-zinc-500">Add a 'Recently selected' pane on the left that shows the user's most used boards.</p>
               </div>
             </div>
 
-            <div class="media-placeholder p-8">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-zinc-600 mb-3">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-                <circle cx="9" cy="9" r="2"/>
-                <path d="M21 15l-3.086-3.086a2 2 0 00-2.828 0L6 21"/>
-              </svg>
-              <p class="text-zinc-500 text-sm text-center">Screen Recording: Filter Reset Bug</p>
-              <p class="text-zinc-600 text-xs mt-1">Replace with your GIF</p>
-            </div>
+                        <img 
+              src="./assets/IMG_5418.png" 
+              alt="Screen recording showing varying board angles in the search tab" 
+              class="rounded-xl w-[30%] border border-zinc-800 mx-auto block"
+            >
           </div>
         </article>
 
