@@ -351,7 +351,7 @@
       <div class="fade-in mb-12 sm:mb-16">
         <p class="text-orange-400 font-medium mb-2 tracking-wide uppercase text-sm">Issue Documentation</p>
         <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">Documented Bugs</h2>
-        <p class="text-zinc-400 mt-4 max-w-2xl">Each bug includes screen recordings and detailed reproduction steps to help your engineering team identify and resolve issues quickly.</p>
+        <p class="text-zinc-400 mt-4 max-w-2xl">Each bug includes screenshots or recordings and detailed reproduction steps to help your engineering team identify and resolve issues quickly.</p>
       </div>
 
       <div class="space-y-8">
@@ -373,10 +373,9 @@
               <div>
                 <h4 class="text-sm font-semibold text-zinc-300 mb-3">Steps to Reproduce</h4>
                 <ol class="text-sm text-zinc-500 space-y-2">
-                  <li class="flex gap-2"><span class="text-orange-400 font-medium">1.</span> Open the Kilter Board app</li>
-                  <li class="flex gap-2"><span class="text-orange-400 font-medium">2.</span> Go to the 'Search' tab</li>
-                  <li class="flex gap-2"><span class="text-orange-400 font-medium">3.</span> Search for a known climb</li>
-                  <li class="flex gap-2"><span class="text-orange-400 font-medium">4.</span> Observe duplicate results</li>
+                  <li class="flex gap-2"><span class="text-orange-400 font-medium">1.</span> Go to the 'Search' tab</li>
+                  <li class="flex gap-2"><span class="text-orange-400 font-medium">2.</span> Search for a known climb</li>
+                  <li class="flex gap-2"><span class="text-orange-400 font-medium">3.</span> Observe duplicate results</li>
                 </ol>
               </div>
               <div>
@@ -400,40 +399,34 @@
             <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
               <div>
                 <div class="flex items-center gap-3 mb-2">
-                  <span class="severity-high text-xs font-medium px-2.5 py-1 rounded-full">High Priority</span>
+                  <span class="severity-high text-xs font-medium px-2.5 py-1 rounded-full">Medium Priority</span>
                   <span class="text-zinc-500 text-sm">BUG-002</span>
                 </div>
-                <h3 class="text-xl sm:text-2xl font-semibold">Climb Save State Not Persisting</h3>
+                <h3 class="text-xl sm:text-2xl font-semibold">Board Angle Inconsistency</h3>
               </div>
             </div>
-            <p class="text-zinc-400 mb-6 leading-relaxed">When creating a new climb, the app occasionally fails to save the hold positions. After spending time setting up a problem, users lose all progress when the app is backgrounded or crashes.</p>
+            <p class="text-zinc-400 mb-6 leading-relaxed">Climbs in the 'Search' tab are not sorted by angle. This can create confusion and makes the 'Search' tab difficult to use for putting up climbs when climbing at a specific angle, as the user must changle the angle every time they open a new climb with a different 'default' angle.</p>
             
             <div class="grid md:grid-cols-2 gap-6 mb-6">
               <div>
                 <h4 class="text-sm font-semibold text-zinc-300 mb-3">Steps to Reproduce</h4>
                 <ol class="text-sm text-zinc-500 space-y-2">
-                  <li class="flex gap-2"><span class="text-orange-400 font-medium">1.</span> Create a new climb</li>
-                  <li class="flex gap-2"><span class="text-orange-400 font-medium">2.</span> Place multiple holds</li>
-                  <li class="flex gap-2"><span class="text-orange-400 font-medium">3.</span> Background the app (home button)</li>
-                  <li class="flex gap-2"><span class="text-orange-400 font-medium">4.</span> Return to the app after 2+ minutes</li>
-                  <li class="flex gap-2"><span class="text-orange-400 font-medium">5.</span> Observe that hold positions are lost</li>
+                  <li class="flex gap-2"><span class="text-orange-400 font-medium">1.</span> Go to the 'Search' tab</li>
+                  <li class="flex gap-2"><span class="text-orange-400 font-medium">2.</span> Tap on a few different climbs</li>
+                  <li class="flex gap-2"><span class="text-orange-400 font-medium">3.</span> Observe the board angle change from one to the next</li>
                 </ol>
               </div>
               <div>
-                <h4 class="text-sm font-semibold text-zinc-300 mb-3">Expected Behavior</h4>
-                <p class="text-sm text-zinc-500">The app should auto-save climb state periodically and persist data reliably using Core Data or similar persistence layer with proper save contexts.</p>
+                <h4 class="text-sm font-semibold text-zinc-300 mb-3">Suggested Behavior</h4>
+                <p class="text-sm text-zinc-500">There should be a 'board angle button' similar to the 'Home' tab. Climbs with zero ascents at the angle should show as 'Project' or something similar that makes clear there are zero ascents at that angle.</p>
               </div>
             </div>
 
-            <div class="media-placeholder p-8">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-zinc-600 mb-3">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-                <circle cx="9" cy="9" r="2"/>
-                <path d="M21 15l-3.086-3.086a2 2 0 00-2.828 0L6 21"/>
-              </svg>
-              <p class="text-zinc-500 text-sm text-center">Screen Recording: Lost Save State</p>
-              <p class="text-zinc-600 text-xs mt-1">Replace with your GIF</p>
-            </div>
+            <img 
+              src="./assets/ezgif-34e597e3b0a549ee.gif" 
+              alt="Screen recording showing varying board angles in the search tab" 
+              class="rounded-xl w-[30%] border border-zinc-800 mx-auto block"
+            >
           </div>
         </article>
 
