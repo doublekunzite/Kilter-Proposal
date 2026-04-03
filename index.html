@@ -467,36 +467,26 @@
               <div>
                 <div class="flex items-center gap-3 mb-2">
                   <span class="severity-medium text-xs font-medium px-2.5 py-1 rounded-full">Medium Priority</span>
-                  <span class="text-zinc-500 text-sm">BUG-004</span>
+                  <span class="text-zinc-500 text-sm">BUG-002</span>
                 </div>
-                <h3 class="text-xl sm:text-2xl font-semibold">Hold Selection Lag on Dense Boards</h3>
+                <h3 class="text-xl sm:text-2xl font-semibold">Climb Logging Bugs</h3>
               </div>
             </div>
-            <p class="text-zinc-400 mb-6 leading-relaxed">Selecting holds becomes noticeably laggy on boards with many active holds. The tap response delay increases with the number of lit LEDs.</p>
+            <p class="text-zinc-400 mb-6 leading-relaxed">There are some display issues after a climb is logged: for example, I logged a climb as V10 and it showed that I logged it as V0 in my logbook. I confirmed that it was a bug by attempting to edit the log; the edit menu correctly showed my original V10 log, and after confirming it still showed as V0.</p>
             
             <div class="grid md:grid-cols-2 gap-6 mb-6">
               <div>
                 <h4 class="text-sm font-semibold text-zinc-300 mb-3">Steps to Reproduce</h4>
                 <ol class="text-sm text-zinc-500 space-y-2">
-                  <li class="flex gap-2"><span class="text-orange-400 font-medium">1.</span> Load a complex climb with 30+ holds</li>
-                  <li class="flex gap-2"><span class="text-orange-400 font-medium">2.</span> Attempt to tap individual holds</li>
-                  <li class="flex gap-2"><span class="text-orange-400 font-medium">3.</span> Note the delay between tap and visual feedback</li>
+                  <li class="flex gap-2"><span class="text-orange-400 font-medium">1.</span> Log an ascent and give a grade on published set with few ascents (no more than 5 or 10)</li>
+                  <li class="flex gap-2"><span class="text-orange-400 font-medium">2.</span> Observe logbook entry for errors</li>
+                  <li class="flex gap-2"><span class="text-orange-400 font-medium">3.</span> Observe how the newly logged ascent changes publicly listed grade and rating for the set, looking for errors</li>
                 </ol>
               </div>
               <div>
                 <h4 class="text-sm font-semibold text-zinc-300 mb-3">Expected Behavior</h4>
-                <p class="text-sm text-zinc-500">Hold selection should remain responsive regardless of the number of active holds. Consider optimizing the rendering pipeline or implementing hold caching.</p>
+                <p class="text-sm text-zinc-500">Climbs should log correctly and alter publicly listed grade and rating correctly.</p>
               </div>
-            </div>
-
-            <div class="media-placeholder p-8">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-zinc-600 mb-3">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-                <circle cx="9" cy="9" r="2"/>
-                <path d="M21 15l-3.086-3.086a2 2 0 00-2.828 0L6 21"/>
-              </svg>
-              <p class="text-zinc-500 text-sm text-center">Screen Recording: Selection Lag</p>
-              <p class="text-zinc-600 text-xs mt-1">Replace with your GIF</p>
             </div>
           </div>
         </article>
@@ -507,38 +497,33 @@
             <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
               <div>
                 <div class="flex items-center gap-3 mb-2">
-                  <span class="severity-low text-xs font-medium px-2.5 py-1 rounded-full">Low Priority</span>
-                  <span class="text-zinc-500 text-sm">BUG-005</span>
+                  <span class="severity-low text-xs font-medium px-2.5 py-1 rounded-full">Medium Priority</span>
+                  <span class="text-zinc-500 text-sm">BUG-003</span>
                 </div>
-                <h3 class="text-xl sm:text-2xl font-semibold">Stats Graph Truncation</h3>
+                <h3 class="text-xl sm:text-2xl font-semibold">Rating Display Bug</h3>
               </div>
             </div>
-            <p class="text-zinc-400 mb-6 leading-relaxed">The statistics view shows truncated axis labels on smaller screens. Some numbers are cut off, making the data difficult to read.</p>
+            <p class="text-zinc-400 mb-6 leading-relaxed">After logging an ascent, the 'Climbs' tab on my profile showed an incorrect rating of 1/5 for the set.</p>
             
             <div class="grid md:grid-cols-2 gap-6 mb-6">
               <div>
                 <h4 class="text-sm font-semibold text-zinc-300 mb-3">Steps to Reproduce</h4>
                 <ol class="text-sm text-zinc-500 space-y-2">
-                  <li class="flex gap-2"><span class="text-orange-400 font-medium">1.</span> Use app on iPhone SE or similar</li>
-                  <li class="flex gap-2"><span class="text-orange-400 font-medium">2.</span> Navigate to Statistics tab</li>
-                  <li class="flex gap-2"><span class="text-orange-400 font-medium">3.</span> Observe Y-axis labels being cut off</li>
+                  <li class="flex gap-2"><span class="text-orange-400 font-medium">1.</span> Go to the 'Profile' tab and select 'Climbs'</li>
+                  <li class="flex gap-2"><span class="text-orange-400 font-medium">2.</span> Select a published set with few ascents and under 5 stars and log an ascent, giving 5 stars</li>
+                  <li class="flex gap-2"><span class="text-orange-400 font-medium">3.</span> Observe how the rating updates in the 'Climbs' tab</li>
                 </ol>
               </div>
               <div>
                 <h4 class="text-sm font-semibold text-zinc-300 mb-3">Expected Behavior</h4>
-                <p class="text-sm text-zinc-500">Graph labels should scale appropriately for all screen sizes. Consider using adaptive font sizing or repositioning labels.</p>
+                <p class="text-sm text-zinc-500">Rating should display correctly after an ascent in logged in the 'Climbs' tab.</p>
               </div>
             </div>
-
-            <div class="media-placeholder p-8">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-zinc-600 mb-3">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-                <circle cx="9" cy="9" r="2"/>
-                <path d="M21 15l-3.086-3.086a2 2 0 00-2.828 0L6 21"/>
-              </svg>
-              <p class="text-zinc-500 text-sm text-center">Screenshot: Truncated Labels</p>
-              <p class="text-zinc-600 text-xs mt-1">Replace with your screenshot</p>
-            </div>
+           <img 
+              src="./assets/ezgif-750829838a4d6794.gif" 
+              alt="Screen recording showing inconsistent rating for a set" 
+              class="rounded-xl w-[30%] border border-zinc-800 mx-auto block"
+            >
           </div>
         </article>
       </div>
