@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kilter Board App — Bug Report & Suggestions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0b;
+      --bg-elevated: #131315;
+      --fg: #f4f4f5;
+      --muted: #71717a;
+      --accent: #f97316;
+      --accent-dim: rgba(249, 115, 22, 0.15);
+      --card: #18181b;
+      --border: #27272a;
+      --hold-color: #3f3f46;
+      --hold-highlight: #52525b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .hold, .fade-in, .slide-up {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* Floating holds container */
+    .holds-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .hold {
+      position: absolute;
+      opacity: 0;
+      animation: floatIn 1.5s ease-out forwards, drift 20s ease-in-out infinite;
+    }
+
+    @keyframes floatIn {
+      from {
+        opacity: 0;
+        transform: translateY(50px) rotate(var(--rot, 0deg));
+      }
+      to {
+        opacity: var(--opacity, 0.3);
+        transform: translateY(0) rotate(var(--rot, 0deg));
+      }
+    }
+
+    @keyframes drift {
+      0%, 100% {
+        transform: translateY(0) rotate(var(--rot, 0deg));
+      }
+      50% {
+        transform: translateY(-20px) rotate(calc(var(--rot, 0deg) + 5deg));
+      }
+    }
+
+    /* Staggered entrance for holds */
+    .hold:nth-child(1) { animation-delay: 0.1s; }
+    .hold:nth-child(2) { animation-delay: 0.2s; }
+    .hold:nth-child(3) { animation-delay: 0.3s; }
+    .hold:nth-child(4) { animation-delay: 0.4s; }
+    .hold:nth-child(5) { animation-delay: 0.5s; }
+    .hold:nth-child(6) { animation-delay: 0.6s; }
+    .hold:nth-child(7) { animation-delay: 0.7s; }
+    .hold:nth-child(8) { animation-delay: 0.8s; }
+    .hold:nth-child(9) { animation-delay: 0.9s; }
+    .hold:nth-child(10) { animation-delay: 1.0s; }
+    .hold:nth-child(11) { animation-delay: 1.1s; }
+    .hold:nth-child(12) { animation-delay: 1.2s; }
+
+    /* Content reveal animations */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Bug card styles */
+    .bug-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .bug-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      border-color: var(--accent);
+    }
+
+    .bug-card:focus-within {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Media placeholder */
+    .media-placeholder {
+      background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--card) 100%);
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 200px;
+      transition: border-color 0.3s ease, background 0.3s ease;
+    }
+
+    .media-placeholder:hover {
+      border-color: var(--accent);
+      background: linear-gradient(135deg, var(--card) 0%, var(--bg-elevated) 100%);
+    }
+
+    /* Suggestion card */
+    .suggestion-card {
+      background: linear-gradient(145deg, var(--card) 0%, var(--bg-elevated) 100%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .suggestion-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--accent);
+      transform: scaleY(0);
+      transition: transform 0.3s ease;
+    }
+
+    .suggestion-card:hover::before {
+      transform: scaleY(1);
+    }
+
+    .suggestion-card:hover {
+      border-color: rgba(249, 115, 22, 0.3);
+      background: linear-gradient(145deg, var(--bg-elevated) 0%, var(--card) 100%);
+    }
+
+    /* Button styles */
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+      padding: 0.875rem 2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-family: 'Space Grotesk', sans-serif;
+      transition: all 0.2s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #fb923c;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(249, 115, 22, 0.3);
+    }
+
+    .btn-primary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    /* Severity badges */
+    .severity-high {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .severity-medium {
+      background: rgba(249, 115, 22, 0.15);
+      color: #fb923c;
+      border: 1px solid rgba(249, 115, 22, 0.3);
+    }
+
+    .severity-low {
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+
+    /* Nav */
+    nav {
+      backdrop-filter: blur(12px);
+      background: rgba(10, 10, 11, 0.8);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--muted);
+    }
+
+    /* Gradient orbs */
+    .gradient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.4;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating Holds Background -->
+  <div class="holds-container" id="holdsContainer" aria-hidden="true"></div>
+
+  <!-- Gradient orbs for depth -->
+  <div class="gradient-orb" style="width: 600px; height: 600px; background: radial-gradient(circle, rgba(249, 115, 22, 0.15) 0%, transparent 70%); top: -200px; right: -200px;"></div>
+  <div class="gradient-orb" style="width: 400px; height: 400px; background: radial-gradient(circle, rgba(249, 115, 22, 0.1) 0%, transparent 70%); bottom: 20%; left: -100px;"></div>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 border-b border-zinc-800/50">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center transition-transform group-hover:scale-105">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-zinc-900">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <span class="font-semibold text-lg tracking-tight" style="font-family: 'Space Grotesk', sans-serif;">Kilter Board App Analysis</span>
+      </a>
+      <div class="hidden md:flex items-center gap-6 text-sm text-zinc-400">
+        <a href="#bugs" class="hover:text-orange-400 transition-colors">Bugs</a>
+        <a href="#suggestions" class="hover:text-orange-400 transition-colors">Suggestions</a>
+        <a href="#contact" class="hover:text-orange-400 transition-colors">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="relative z-10 min-h-screen flex items-center pt-20">
+    <div class="max-w-6xl mx-auto px-6 py-20">
+      <div class="fade-in max-w-3xl">
+        <p class="text-orange-400 font-medium mb-4 tracking-wide uppercase text-sm">App Development Proposal</p>
+        <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6 tracking-tight">
+          Kilter Board App
+          <span class="block text-zinc-500">Bug Report & Suggestions</span>
+        </h1>
+        <p class="text-lg sm:text-xl text-zinc-400 mb-8 max-w-2xl leading-relaxed">
+          A detailed analysis of current issues and improvement opportunities for the Kilter Board application, prepared for the Kilter Grips team.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#bugs" class="btn-primary inline-flex items-center gap-2">
+            View Bug Reports
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M7 17L17 7M17 7H7M17 7v10"/>
+            </svg>
+          </a>
+          <a href="#suggestions" class="px-6 py-3 border border-zinc-700 rounded-lg text-zinc-300 hover:border-orange-500 hover:text-orange-400 transition-all font-medium" style="font-family: 'Space Grotesk', sans-serif;">
+            Read Suggestions
+          </a>
+        </div>
+      </div>
+
+      <!-- Summary stats -->
+      <div class="fade-in mt-16 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6" style="transition-delay: 0.2s;">
+        <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-4 sm:p-6 backdrop-blur-sm">
+          <p class="text-3xl sm:text-4xl font-bold text-orange-400" id="bugCount">0</p>
+          <p class="text-zinc-500 text-sm mt-1">Bugs Documented</p>
+        </div>
+        <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-4 sm:p-6 backdrop-blur-sm">
+          <p class="text-3xl sm:text-4xl font-bold text-orange-400" id="suggestionCount">0</p>
+          <p class="text-zinc-500 text-sm mt-1">Suggestions Made</p>
+        </div>
+        <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-4 sm:p-6 backdrop-blur-sm">
+          <p class="text-3xl sm:text-4xl font-bold text-orange-400">3</p>
+          <p class="text-zinc-500 text-sm mt-1">High Priority</p>
+        </div>
+        <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-4 sm:p-6 backdrop-blur-sm">
+          <p class="text-3xl sm:text-4xl font-bold text-orange-400">iOS</p>
+          <p class="text-zinc-500 text-sm mt-1">Platform Tested</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Bugs Section -->
+  <section id="bugs" class="relative z-10 py-20 sm:py-32">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="fade-in mb-12 sm:mb-16">
+        <p class="text-orange-400 font-medium mb-2 tracking-wide uppercase text-sm">Issue Documentation</p>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">Documented Bugs</h2>
+        <p class="text-zinc-400 mt-4 max-w-2xl">Each bug includes screen recordings and detailed reproduction steps to help your engineering team identify and resolve issues quickly.</p>
+      </div>
+
+      <div class="space-y-8">
+        <!-- Bug 1 -->
+        <article class="fade-in bug-card">
+          <div class="p-6 sm:p-8">
+            <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+              <div>
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="severity-high text-xs font-medium px-2.5 py-1 rounded-full">High Priority</span>
+                  <span class="text-zinc-500 text-sm">BUG-001</span>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-semibold">UI Freeze During LED Connection</h3>
+              </div>
+            </div>
+            <p class="text-zinc-400 mb-6 leading-relaxed">The application becomes unresponsive for 3-5 seconds when establishing a Bluetooth connection with the Kilter Board LED system. The UI completely freezes, giving no feedback to the user.</p>
+            
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+              <div>
+                <h4 class="text-sm font-semibold text-zinc-300 mb-3">Steps to Reproduce</h4>
+                <ol class="text-sm text-zinc-500 space-y-2">
+                  <li class="flex gap-2"><span class="text-orange-400 font-medium">1.</span> Open the Kilter Board app</li>
+                  <li class="flex gap-2"><span class="text-orange-400 font-medium">2.</span> Navigate to a climb with LEDs enabled</li>
+                  <li class="flex gap-2"><span class="text-orange-400 font-medium">3.</span> Tap "Connect to Board"</li>
+                  <li class="flex gap-2"><span class="text-orange-400 font-medium">4.</span> Observe UI freeze during connection</li>
+                </ol>
+              </div>
+              <div>
+                <h4 class="text-sm font-semibold text-zinc-300 mb-3">Expected Behavior</h4>
+                <p class="text-sm text-zinc-500">The UI should remain responsive with a loading indicator showing connection progress. Bluetooth operations should be performed on a background thread.</p>
+              </div>
+            </div>
+
+            <!-- Media placeholder - replace src with your GIF -->
+            <div class="media-placeholder p-8">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-zinc-600 mb-3">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="9" cy="9" r="2"/>
+                <path d="M21 15l-3.086-3.086a2 2 0 00-2.828 0L6 21"/>
+              </svg>
+              <p class="text-zinc-500 text-sm text-center">Screen Recording: UI Freeze During Connection</p>
+              <p class="text-zinc-600 text-xs mt-1">Replace with your GIF</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bug 2 -->
+        <article class="fade-in bug-card">
+          <div class="p-6 sm:p-8">
+            <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+              <div>
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="severity-high text-xs font-medium px-2.5 py-1 rounded-full">High Priority</span>
+                  <span class="text-zinc-500 text-sm">BUG-002</span>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-semibold">Climb Save State Not Persisting</h3>
+              </div>
+            </div>
+            <p class="text-zinc-400 mb-6 leading-relaxed">When creating a new climb, the app occasionally fails to save the hold positions. After spending time setting up a problem, users lose all progress when the app is backgrounded or crashes.</p>
+            
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+              <div>
+                <h4 class="text-sm font-semibold text-zinc-300 mb-3">Steps to Reproduce</h4>
+                <ol class="text-sm text-zinc-500 space-y-2">
+                  <li class="flex gap-2"><span class="text-orange-400 font-medium">1.</span> Create a new climb</li>
+                  <li class="flex gap-2"><span class="text-orange-400 font-medium">2.</span> Place multiple holds</li>
+                  <li class="flex gap-2"><span class="text-orange-400 font-medium">3.</span> Background the app (home button)</li>
+                  <li class="flex gap-2"><span class="text-orange-400 font-medium">4.</span> Return to the app after 2+ minutes</li>
+                  <li class="flex gap-2"><span class="text-orange-400 font-medium">5.</span> Observe that hold positions are lost</li>
+                </ol>
+              </div>
+              <div>
+                <h4 class="text-sm font-semibold text-zinc-300 mb-3">Expected Behavior</h4>
+                <p class="text-sm text-zinc-500">The app should auto-save climb state periodically and persist data reliably using Core Data or similar persistence layer with proper save contexts.</p>
+              </div>
+            </div>
+
+            <div class="media-placeholder p-8">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-zinc-600 mb-3">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="9" cy="9" r="2"/>
+                <path d="M21 15l-3.086-3.086a2 2 0 00-2.828 0L6 21"/>
+              </svg>
+              <p class="text-zinc-500 text-sm text-center">Screen Recording: Lost Save State</p>
+              <p class="text-zinc-600 text-xs mt-1">Replace with your GIF</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bug 3 -->
+        <article class="fade-in bug-card">
+          <div class="p-6 sm:p-8">
+            <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+              <div>
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="severity-medium text-xs font-medium px-2.5 py-1 rounded-full">Medium Priority</span>
+                  <span class="text-zinc-500 text-sm">BUG-003</span>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-semibold">Search Filter Reset on Rotation</h3>
+              </div>
+            </div>
+            <p class="text-zinc-400 mb-6 leading-relaxed">Applied search filters in the climb library are reset when the device rotates. Users lose their filter configuration and must re-apply all settings.</p>
+            
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+              <div>
+                <h4 class="text-sm font-semibold text-zinc-300 mb-3">Steps to Reproduce</h4>
+                <ol class="text-sm text-zinc-500 space-y-2">
+                  <li class="flex gap-2"><span class="text-orange-400 font-medium">1.</span> Open the climb library</li>
+                  <li class="flex gap-2"><span class="text-orange-400 font-medium">2.</span> Apply filters (difficulty, angle, etc.)</li>
+                  <li class="flex gap-2"><span class="text-orange-400 font-medium">3.</span> Rotate device to landscape</li>
+                  <li class="flex gap-2"><span class="text-orange-400 font-medium">4.</span> Observe filters have been cleared</li>
+                </ol>
+              </div>
+              <div>
+                <h4 class="text-sm font-semibold text-zinc-300 mb-3">Expected Behavior</h4>
+                <p class="text-sm text-zinc-500">Filter state should be preserved through configuration changes. ViewModel should retain filter state independent of View lifecycle.</p>
+              </div>
+            </div>
+
+            <div class="media-placeholder p-8">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-zinc-600 mb-3">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="9" cy="9" r="2"/>
+                <path d="M21 15l-3.086-3.086a2 2 0 00-2.828 0L6 21"/>
+              </svg>
+              <p class="text-zinc-500 text-sm text-center">Screen Recording: Filter Reset Bug</p>
+              <p class="text-zinc-600 text-xs mt-1">Replace with your GIF</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bug 4 -->
+        <article class="fade-in bug-card">
+          <div class="p-6 sm:p-8">
+            <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+              <div>
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="severity-medium text-xs font-medium px-2.5 py-1 rounded-full">Medium Priority</span>
+                  <span class="text-zinc-500 text-sm">BUG-004</span>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-semibold">Hold Selection Lag on Dense Boards</h3>
+              </div>
+            </div>
+            <p class="text-zinc-400 mb-6 leading-relaxed">Selecting holds becomes noticeably laggy on boards with many active holds. The tap response delay increases with the number of lit LEDs.</p>
+            
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+              <div>
+                <h4 class="text-sm font-semibold text-zinc-300 mb-3">Steps to Reproduce</h4>
+                <ol class="text-sm text-zinc-500 space-y-2">
+                  <li class="flex gap-2"><span class="text-orange-400 font-medium">1.</span> Load a complex climb with 30+ holds</li>
+                  <li class="flex gap-2"><span class="text-orange-400 font-medium">2.</span> Attempt to tap individual holds</li>
+                  <li class="flex gap-2"><span class="text-orange-400 font-medium">3.</span> Note the delay between tap and visual feedback</li>
+                </ol>
+              </div>
+              <div>
+                <h4 class="text-sm font-semibold text-zinc-300 mb-3">Expected Behavior</h4>
+                <p class="text-sm text-zinc-500">Hold selection should remain responsive regardless of the number of active holds. Consider optimizing the rendering pipeline or implementing hold caching.</p>
+              </div>
+            </div>
+
+            <div class="media-placeholder p-8">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-zinc-600 mb-3">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="9" cy="9" r="2"/>
+                <path d="M21 15l-3.086-3.086a2 2 0 00-2.828 0L6 21"/>
+              </svg>
+              <p class="text-zinc-500 text-sm text-center">Screen Recording: Selection Lag</p>
+              <p class="text-zinc-600 text-xs mt-1">Replace with your GIF</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bug 5 -->
+        <article class="fade-in bug-card">
+          <div class="p-6 sm:p-8">
+            <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+              <div>
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="severity-low text-xs font-medium px-2.5 py-1 rounded-full">Low Priority</span>
+                  <span class="text-zinc-500 text-sm">BUG-005</span>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-semibold">Stats Graph Truncation</h3>
+              </div>
+            </div>
+            <p class="text-zinc-400 mb-6 leading-relaxed">The statistics view shows truncated axis labels on smaller screens. Some numbers are cut off, making the data difficult to read.</p>
+            
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+              <div>
+                <h4 class="text-sm font-semibold text-zinc-300 mb-3">Steps to Reproduce</h4>
+                <ol class="text-sm text-zinc-500 space-y-2">
+                  <li class="flex gap-2"><span class="text-orange-400 font-medium">1.</span> Use app on iPhone SE or similar</li>
+                  <li class="flex gap-2"><span class="text-orange-400 font-medium">2.</span> Navigate to Statistics tab</li>
+                  <li class="flex gap-2"><span class="text-orange-400 font-medium">3.</span> Observe Y-axis labels being cut off</li>
+                </ol>
+              </div>
+              <div>
+                <h4 class="text-sm font-semibold text-zinc-300 mb-3">Expected Behavior</h4>
+                <p class="text-sm text-zinc-500">Graph labels should scale appropriately for all screen sizes. Consider using adaptive font sizing or repositioning labels.</p>
+              </div>
+            </div>
+
+            <div class="media-placeholder p-8">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-zinc-600 mb-3">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="9" cy="9" r="2"/>
+                <path d="M21 15l-3.086-3.086a2 2 0 00-2.828 0L6 21"/>
+              </svg>
+              <p class="text-zinc-500 text-sm text-center">Screenshot: Truncated Labels</p>
+              <p class="text-zinc-600 text-xs mt-1">Replace with your screenshot</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Suggestions Section -->
+  <section id="suggestions" class="relative z-10 py-20 sm:py-32 border-t border-zinc-800/50">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="fade-in mb-12 sm:mb-16">
+        <p class="text-orange-400 font-medium mb-2 tracking-wide uppercase text-sm">Feature Improvements</p>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">Suggestions for Improvement</h2>
+        <p class="text-zinc-400 mt-4 max-w-2xl">Based on my experience with the app and knowledge of the climbing community, here are opportunities to enhance the user experience.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Suggestion 1 -->
+        <div class="fade-in suggestion-card">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-orange-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-orange-400">
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-semibold text-lg mb-2">Quick Actions on Home Screen</h3>
+              <p class="text-zinc-400 text-sm leading-relaxed">Add 3D Touch / Haptic Touch quick actions from the home screen icon. Users could quickly resume their last climb or start a new session without opening the app first.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Suggestion 2 -->
+        <div class="fade-in suggestion-card">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-orange-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-orange-400">
+                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-semibold text-lg mb-2">Social Climb Sharing</h3>
+              <p class="text-zinc-400 text-sm leading-relaxed">Enable deep linking for shared climbs. When users share a climb, recipients should be able to tap a link that opens directly to that climb in the app, similar to how Spotify handles song links.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Suggestion 3 -->
+        <div class="fade-in suggestion-card">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-orange-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-orange-400">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12,6 12,12 16,14"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-semibold text-lg mb-2">Rest Timer Integration</h3>
+              <p class="text-zinc-400 text-sm leading-relaxed">Add a configurable rest timer between attempts. Climbers often rest 2-5 minutes between burns. A timer that persists on the lock screen would be valuable for training sessions.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Suggestion 4 -->
+        <div class="fade-in suggestion-card">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-orange-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-orange-400">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                <polyline points="7,10 12,15 17,10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-semibold text-lg mb-2">Offline Climb Caching</h3>
+              <p class="text-zinc-400 text-sm leading-relaxed">Implement smarter offline caching. Many gyms have poor cell service. Allow users to pre-download climbs they plan to work on, ensuring the app works seamlessly offline.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Suggestion 5 -->
+        <div class="fade-in suggestion-card">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-orange-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-orange-400">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                <polyline points="14,2 14,8 20,8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+                <polyline points="10,9 9,9 8,9"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-semibold text-lg mb-2">Session Export</h3>
+              <p class="text-zinc-400 text-sm leading-relaxed">Allow users to export their session data to CSV or JSON. Many climbers track their progress in external apps or spreadsheets. This would enable better integration with their existing workflows.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Suggestion 6 -->
+        <div class="fade-in suggestion-card">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-orange-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-orange-400">
+                <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26 12,2"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-semibold text-lg mb-2">Achievement System</h3>
+              <p class="text-zinc-400 text-sm leading-relaxed">Add gamification with climbing-specific achievements: first V5 send, 100 climbs logged, 7-day streak, etc. This would increase engagement and retention, especially for newer climbers.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Suggestion 7 -->
+        <div class="fade-in suggestion-card">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-orange-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-orange-400">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <line x1="3" y1="9" x2="21" y2="9"/>
+                <line x1="9" y1="21" x2="9" y2="9"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-semibold text-lg mb-2">Board Layout Editor</h3>
+              <p class="text-zinc-400 text-sm leading-relaxed">For gym owners and advanced users, allow custom board layouts. Not all Kilter Boards have the same hold configuration, and the ability to define custom layouts would expand the app's versatility.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Suggestion 8 -->
+        <div class="fade-in suggestion-card">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-orange-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-orange-400">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-semibold text-lg mb-2">Apple Watch Companion</h3>
+              <p class="text-zinc-400 text-sm leading-relaxed">Develop an Apple Watch app for quick interactions: start/stop sessions, view current climb, control LED brightness. Climbers often don't want to handle their phones mid-session.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="relative z-10 py-20 sm:py-32 border-t border-zinc-800/50">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="fade-in text-center max-w-2xl mx-auto">
+        <p class="text-orange-400 font-medium mb-2 tracking-wide uppercase text-sm">Let's Work Together</p>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-6">Ready to Improve the Kilter Board Experience</h2>
+        <p class="text-zinc-400 text-lg mb-8 leading-relaxed">I'm excited about the opportunity to contribute to the Kilter Board app. With my experience in iOS development and passion for climbing, I can help deliver a polished, reliable experience for your users.</p>
+        
+        <div class="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 backdrop-blur-sm">
+          <p class="text-zinc-300 mb-4 font-medium">Your Name</p>
+          <p class="text-zinc-500 mb-6">iOS Developer & Climber</p>
+          <div class="flex flex-wrap justify-center gap-4">
+            <a href="mailto:your.email@example.com" class="btn-primary inline-flex items-center gap-2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+              your.email@example.com
+            </a>
+            <a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer" class="px-6 py-3 border border-zinc-700 rounded-lg text-zinc-300 hover:border-orange-500 hover:text-orange-400 transition-all font-medium inline-flex items-center gap-2" style="font-family: 'Space Grotesk', sans-serif;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+              </svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="relative z-10 py-8 border-t border-zinc-800/50">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <p class="text-zinc-600 text-sm">Prepared for Kilter Grips. Not affiliated with or endorsed by Kilter.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Climbing hold SVG shapes
+    const holdShapes = [
+      // Jug hold
+      `<svg viewBox="0 0 80 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 45 Q5 30 15 20 Q30 5 50 10 Q70 15 75 35 Q78 50 60 55 Q30 60 10 45Z" fill="url(#holdGrad1)" stroke="#52525b" stroke-width="2"/>
+        <path d="M25 35 Q30 25 45 28 Q55 32 52 42 Q48 48 35 46 Q25 43 25 35Z" fill="#3f3f46"/>
+        <defs><linearGradient id="holdGrad1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#52525b"/><stop offset="100%" stop-color="#3f3f46"/></linearGradient></defs>
+      </svg>`,
+      // Crimp hold
+      `<svg viewBox="0 0 60 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5 25 Q3 15 15 10 Q35 3 50 12 Q58 20 55 32 Q50 38 25 38 Q8 35 5 25Z" fill="url(#holdGrad2)" stroke="#52525b" stroke-width="2"/>
+        <path d="M18 22 Q22 15 35 18 Q42 22 40 28 Q36 32 25 30 Q18 27 18 22Z" fill="#3f3f46"/>
+        <defs><linearGradient id="holdGrad2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#52525b"/><stop offset="100%" stop-color="#3f3f46"/></linearGradient></defs>
+      </svg>`,
+      // Pinch hold
+      `<svg viewBox="0 0 40 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 5 Q35 10 35 35 Q35 60 20 65 Q5 60 5 35 Q5 10 20 5Z" fill="url(#holdGrad3)" stroke="#52525b" stroke-width="2"/>
+        <path d="M15 25 Q25 25 25 35 Q25 50 20 52 Q15 50 15 35 Q15 25 15 25Z" fill="#3f3f46"/>
+        <defs><linearGradient id="holdGrad3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#52525b"/><stop offset="100%" stop-color="#3f3f46"/></linearGradient></defs>
+      </svg>`,
+      // Sloper hold
+      `<svg viewBox="0 0 70 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="35" cy="28" rx="32" ry="20" fill="url(#holdGrad4)" stroke="#52525b" stroke-width="2"/>
+        <ellipse cx="35" cy="30" rx="18" ry="10" fill="#3f3f46"/>
+        <defs><linearGradient id="holdGrad4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#52525b"/><stop offset="100%" stop-color="#3f3f46"/></linearGradient></defs>
+      </svg>`,
+      // Pocket hold
+      `<svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M25 5 Q45 10 45 25 Q45 45 25 45 Q5 45 5 25 Q5 10 25 5Z" fill="url(#holdGrad5)" stroke="#52525b" stroke-width="2"/>
+        <circle cx="25" cy="28" r="8" fill="#27272a"/>
+        <defs><linearGradient id="holdGrad5" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#52525b"/><stop offset="100%" stop-color="#3f3f46"/></linearGradient></defs>
+      </svg>`,
+      // Edge hold
+      `<svg viewBox="0 0 70 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5 20 Q3 10 20 8 Q50 5 65 15 Q70 25 60 30 Q30 35 5 20Z" fill="url(#holdGrad6)" stroke="#52525b" stroke-width="2"/>
+        <path d="M15 18 Q20 12 40 14 Q52 18 50 24 Q45 28 25 26 Q15 23 15 18Z" fill="#3f3f46"/>
+        <defs><linearGradient id="holdGrad6" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#52525b"/><stop offset="100%" stop-color="#3f3f46"/></linearGradient></defs>
+      </svg>`,
+      // Volume-style hold
+      `<svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M30 5 L55 25 L50 55 L10 55 L5 25 Z" fill="url(#holdGrad7)" stroke="#52525b" stroke-width="2"/>
+        <path d="M22 30 L38 30 L40 45 L20 45 Z" fill="#3f3f46"/>
+        <defs><linearGradient id="holdGrad7" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#52525b"/><stop offset="100%" stop-color="#3f3f46"/></linearGradient></defs>
+      </svg>`,
+      // Large sloper
+      `<svg viewBox="0 0 80 55" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 40 Q2 20 25 10 Q55 2 75 20 Q82 40 60 50 Q25 55 10 40Z" fill="url(#holdGrad8)" stroke="#52525b" stroke-width="2"/>
+        <path d="M25 32 Q35 18 55 25 Q65 35 55 42 Q35 48 25 32Z" fill="#3f3f46"/>
+        <defs><linearGradient id="holdGrad8" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#52525b"/><stop offset="100%" stop-color="#3f3f46"/></linearGradient></defs>
+      </svg>`
+    ];
+
+    // Initialize floating holds
+    function initHolds() {
+      const container = document.getElementById('holdsContainer');
+      if (!container) return;
+      
+      const numHolds = 12;
+      
+      for (let i = 0; i < numHolds; i++) {
+        const hold = document.createElement('div');
+        hold.className = 'hold';
+        
+        const shape = holdShapes[i % holdShapes.length];
+        const size = Math.max(60, Math.random() * 80 + 60);
+        const rotation = Math.random() * 360;
+        const opacity = Math.random() * 0.25 + 0.1;
+        
+        hold.style.width = `${size}px`;
+        hold.style.height = 'auto';
+        hold.style.left = `${Math.random() * 100}%`;
+        hold.style.top = `${Math.random() * 100}%`;
+        hold.style.setProperty('--rot', `${rotation}deg`);
+        hold.style.setProperty('--opacity', opacity);
+        hold.style.animationDelay = `${i * 0.1}s`;
+        hold.style.animationDuration = `${20 + Math.random() * 10}s`;
+        
+        hold.innerHTML = shape;
+        container.appendChild(hold);
+      }
+    }
+
+    // Intersection Observer for scroll animations
+    function initScrollAnimations() {
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px 0px -50px 0px',
+        threshold: 0.1
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.fade-in').forEach(el => {
+        observer.observe(el);
+      });
+    }
+
+    // Animate counters
+    function animateCounter(element, target, duration) {
+      if (!element) return;
+      let start = 0;
+      const startTime = performance.now();
+      
+      function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.floor(eased * target);
+        element.textContent = current;
+        
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        }
+      }
+      
+      requestAnimationFrame(update);
+    }
+
+    // Initialize counters when they come into view
+    function initCounters() {
+      const bugCountEl = document.getElementById('bugCount');
+      const suggestionCountEl = document.getElementById('suggestionCount');
+      
+      const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            animateCounter(bugCountEl, 5, 1500);
+            animateCounter(suggestionCountEl, 8, 1500);
+            counterObserver.disconnect();
+          }
+        });
+      }, { threshold: 0.5 });
+
+      if (bugCountEl && bugCountEl.parentElement) {
+        counterObserver.observe(bugCountEl.parentElement);
+      }
+    }
+
+    // Smooth scroll for anchor links
+    function initSmoothScroll() {
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('href');
+          const target = document.querySelector(targetId);
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        });
+      });
+    }
+
+    // Parallax effect for holds on mouse move
+    function initParallax() {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReducedMotion) return;
+
+      let rafId = null;
+      let mouseX = 0;
+      let mouseY = 0;
+
+      document.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth - 0.5) * 20;
+        mouseY = (e.clientY / window.innerHeight - 0.5) * 20;
+
+        if (!rafId) {
+          rafId = requestAnimationFrame(updateHolds);
+        }
+      });
+
+      function updateHolds() {
+        const holds = document.querySelectorAll('.hold');
+        holds.forEach((hold, i) => {
+          const depth = 0.5 + (i % 3) * 0.3;
+          hold.style.transform = `translate(${mouseX * depth}px, ${mouseY * depth}px) rotate(var(--rot, 0deg))`;
+        });
+        rafId = null;
+      }
+    }
+
+    // Initialize everything when DOM is ready
+    document.addEventListener('DOMContentLoaded', () => {
+      initHolds();
+      initScrollAnimations();
+      initCounters();
+      initSmoothScroll();
+      initParallax();
+    });
+  </script>
+</body>
+</html>
