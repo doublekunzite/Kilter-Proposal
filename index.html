@@ -14,8 +14,9 @@
       --bg-elevated: #131315;
       --fg: #f4f4f5;
       --muted: #71717a;
-      --accent: #f97316;
-      --accent-dim: rgba(249, 115, 22, 0.15);
+      --accent: #4188b1;
+      --accent-light: #5ba3c7;
+      --accent-dim: rgba(65, 136, 177, 0.15);
       --card: #18181b;
       --border: #27272a;
       --hold-color: #3f3f46;
@@ -182,7 +183,7 @@
     }
 
     .suggestion-card:hover {
-      border-color: rgba(249, 115, 22, 0.3);
+      border-color: rgba(65, 136, 177, 0.3);
       background: linear-gradient(145deg, var(--bg-elevated) 0%, var(--card) 100%);
     }
 
@@ -200,9 +201,9 @@
     }
 
     .btn-primary:hover {
-      background: #fb923c;
+      background: var(--accent-light);
       transform: translateY(-2px);
-      box-shadow: 0 10px 30px rgba(249, 115, 22, 0.3);
+      box-shadow: 0 10px 30px rgba(65, 136, 177, 0.3);
     }
 
     .btn-primary:focus-visible {
@@ -222,9 +223,9 @@
     }
 
     .severity-medium {
-      background: rgba(249, 115, 22, 0.15);
-      color: #fb923c;
-      border: 1px solid rgba(249, 115, 22, 0.3);
+      background: rgba(65, 136, 177, 0.15);
+      color: #5ba3c7;
+      border: 1px solid rgba(65, 136, 177, 0.3);
     }
 
     .severity-low {
@@ -274,14 +275,14 @@
   <div class="holds-container" id="holdsContainer" aria-hidden="true"></div>
 
   <!-- Gradient orbs for depth -->
-  <div class="gradient-orb" style="width: 600px; height: 600px; background: radial-gradient(circle, rgba(249, 115, 22, 0.15) 0%, transparent 70%); top: -200px; right: -200px;"></div>
-  <div class="gradient-orb" style="width: 400px; height: 400px; background: radial-gradient(circle, rgba(249, 115, 22, 0.1) 0%, transparent 70%); bottom: 20%; left: -100px;"></div>
+  <div class="gradient-orb" style="width: 600px; height: 600px; background: radial-gradient(circle, rgba(65, 136, 177, 0.15) 0%, transparent 70%); top: -200px; right: -200px;"></div>
+  <div class="gradient-orb" style="width: 400px; height: 400px; background: radial-gradient(circle, rgba(65, 136, 177, 0.1) 0%, transparent 70%); bottom: 20%; left: -100px;"></div>
 
   <!-- Navigation -->
   <nav class="fixed top-0 left-0 right-0 z-50 border-b border-zinc-800/50">
     <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
       <a href="#" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center transition-transform group-hover:scale-105">
+        <div class="w-10 h-10 bg-gradient-to-br from-[#4188b1] to-[#5ba3c7] rounded-lg flex items-center justify-center transition-transform group-hover:scale-105">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-zinc-900">
             <path d="M12 2L2 7l10 5 10-5-10-5z"/>
             <path d="M2 17l10 5 10-5"/>
@@ -291,9 +292,9 @@
         <span class="font-semibold text-lg tracking-tight" style="font-family: 'Space Grotesk', sans-serif;">Kilter Board App Analysis</span>
       </a>
       <div class="hidden md:flex items-center gap-6 text-sm text-zinc-400">
-        <a href="#bugs" class="hover:text-orange-400 transition-colors">Bugs</a>
-        <a href="#suggestions" class="hover:text-orange-400 transition-colors">Suggestions</a>
-        <a href="#contact" class="hover:text-orange-400 transition-colors">Contact</a>
+        <a href="#bugs" class="hover:text-[#5ba3c7] transition-colors">Bugs</a>
+        <a href="#suggestions" class="hover:text-[#5ba3c7] transition-colors">Suggestions</a>
+        <a href="#contact" class="hover:text-[#5ba3c7] transition-colors">Contact</a>
       </div>
     </div>
   </nav>
@@ -302,7 +303,7 @@
   <header class="relative z-10 min-h-screen flex items-center pt-20">
     <div class="max-w-6xl mx-auto px-6 py-20">
       <div class="fade-in max-w-3xl">
-        <p class="text-orange-400 font-medium mb-4 tracking-wide uppercase text-sm">App Development Proposal</p>
+        <p class="text-[#5ba3c7] font-medium mb-4 tracking-wide uppercase text-sm">App Development Proposal</p>
         <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6 tracking-tight">
           Kilter Board App
           <span class="block text-zinc-500">Bug Report & Suggestions</span>
@@ -317,7 +318,7 @@
               <path d="M7 17L17 7M17 7H7M17 7v10"/>
             </svg>
           </a>
-          <a href="#suggestions" class="px-6 py-3 border border-zinc-700 rounded-lg text-zinc-300 hover:border-orange-500 hover:text-orange-400 transition-all font-medium" style="font-family: 'Space Grotesk', sans-serif;">
+          <a href="#suggestions" class="px-6 py-3 border border-zinc-700 rounded-lg text-zinc-300 hover:border-[#4188b1] hover:text-[#5ba3c7] transition-all font-medium" style="font-family: 'Space Grotesk', sans-serif;">
             Read Suggestions
           </a>
         </div>
@@ -326,16 +327,16 @@
       <!-- Summary stats -->
       <div class="fade-in mt-16 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6" style="transition-delay: 0.2s;">
         <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-4 sm:p-6 backdrop-blur-sm">
-          <p class="text-3xl sm:text-4xl font-bold text-orange-400" id="bugCount">0</p>
+          <p class="text-3xl sm:text-4xl font-bold text-[#5ba3c7]" id="bugCount">0</p>
           <p class="text-zinc-500 text-sm mt-1">Bugs Documented</p>
         </div>
         <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-4 sm:p-6 backdrop-blur-sm">
-          <p class="text-3xl sm:text-4xl font-bold text-orange-400" id="suggestionCount">0</p>
+          <p class="text-3xl sm:text-4xl font-bold text-[#5ba3c7]" id="suggestionCount">0</p>
           <p class="text-zinc-500 text-sm mt-1">Suggestions Made</p>
         </div>
    
         <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-4 sm:p-6 backdrop-blur-sm">
-          <p class="text-3xl sm:text-4xl font-bold text-orange-400">iOS</p>
+          <p class="text-3xl sm:text-4xl font-bold text-[#5ba3c7]">iOS</p>
           <p class="text-zinc-500 text-sm mt-1">Platform Tested</p>
         </div>
       </div>
@@ -346,7 +347,7 @@
   <section id="bugs" class="relative z-10 py-20 sm:py-32">
     <div class="max-w-6xl mx-auto px-6">
       <div class="fade-in mb-12 sm:mb-16">
-        <p class="text-orange-400 font-medium mb-2 tracking-wide uppercase text-sm">Issue Documentation</p>
+        <p class="text-[#5ba3c7] font-medium mb-2 tracking-wide uppercase text-sm">Issue Documentation</p>
         <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">Documented Bugs & Issues</h2>
         <p class="text-zinc-400 mt-4 max-w-2xl">Each bug or issue includes screenshots or recordings and detailed reproduction steps to help your engineering team identify and resolve issues quickly.</p>
       </div>
@@ -370,9 +371,9 @@
               <div>
                 <h4 class="text-sm font-semibold text-zinc-300 mb-3">Steps to Reproduce</h4>
                 <ol class="text-sm text-zinc-500 space-y-2">
-                  <li class="flex gap-2"><span class="text-orange-400 font-medium">1.</span> Go to the 'Search' tab</li>
-                  <li class="flex gap-2"><span class="text-orange-400 font-medium">2.</span> Search for a known climb</li>
-                  <li class="flex gap-2"><span class="text-orange-400 font-medium">3.</span> Observe duplicate results</li>
+                  <li class="flex gap-2"><span class="text-[#5ba3c7] font-medium">1.</span> Go to the 'Search' tab</li>
+                  <li class="flex gap-2"><span class="text-[#5ba3c7] font-medium">2.</span> Search for a known climb</li>
+                  <li class="flex gap-2"><span class="text-[#5ba3c7] font-medium">3.</span> Observe duplicate results</li>
                 </ol>
               </div>
               <div>
@@ -407,9 +408,9 @@
               <div>
                 <h4 class="text-sm font-semibold text-zinc-300 mb-3">Steps to Reproduce</h4>
                 <ol class="text-sm text-zinc-500 space-y-2">
-                  <li class="flex gap-2"><span class="text-orange-400 font-medium">1.</span> Go to the 'Search' tab</li>
-                  <li class="flex gap-2"><span class="text-orange-400 font-medium">2.</span> Tap on a few different climbs</li>
-                  <li class="flex gap-2"><span class="text-orange-400 font-medium">3.</span> Observe the board angle change from one to the next</li>
+                  <li class="flex gap-2"><span class="text-[#5ba3c7] font-medium">1.</span> Go to the 'Search' tab</li>
+                  <li class="flex gap-2"><span class="text-[#5ba3c7] font-medium">2.</span> Tap on a few different climbs</li>
+                  <li class="flex gap-2"><span class="text-[#5ba3c7] font-medium">3.</span> Observe the board angle change from one to the next</li>
                 </ol>
               </div>
               <div>
@@ -473,9 +474,9 @@
               <div>
                 <h4 class="text-sm font-semibold text-zinc-300 mb-3">Steps to Reproduce</h4>
                 <ol class="text-sm text-zinc-500 space-y-2">
-                  <li class="flex gap-2"><span class="text-orange-400 font-medium">1.</span> Log an ascent and give a grade on published set with few ascents (no more than 5 or 10)</li>
-                  <li class="flex gap-2"><span class="text-orange-400 font-medium">2.</span> Observe logbook entry for errors</li>
-                  <li class="flex gap-2"><span class="text-orange-400 font-medium">3.</span> Observe how the newly logged ascent changes publicly listed grade and rating for the set, looking for errors</li>
+                  <li class="flex gap-2"><span class="text-[#5ba3c7] font-medium">1.</span> Log an ascent and give a grade on published set with few ascents (no more than 5 or 10)</li>
+                  <li class="flex gap-2"><span class="text-[#5ba3c7] font-medium">2.</span> Observe logbook entry for errors</li>
+                  <li class="flex gap-2"><span class="text-[#5ba3c7] font-medium">3.</span> Observe how the newly logged ascent changes publicly listed grade and rating for the set, looking for errors</li>
                 </ol>
               </div>
               <div>
@@ -504,9 +505,9 @@
               <div>
                 <h4 class="text-sm font-semibold text-zinc-300 mb-3">Steps to Reproduce</h4>
                 <ol class="text-sm text-zinc-500 space-y-2">
-                  <li class="flex gap-2"><span class="text-orange-400 font-medium">1.</span> Go to the 'Profile' tab and select 'Climbs'</li>
-                  <li class="flex gap-2"><span class="text-orange-400 font-medium">2.</span> Select a published set with few ascents and under 5 stars and log an ascent, giving 5 stars</li>
-                  <li class="flex gap-2"><span class="text-orange-400 font-medium">3.</span> Observe how the rating updates in the 'Climbs' tab</li>
+                  <li class="flex gap-2"><span class="text-[#5ba3c7] font-medium">1.</span> Go to the 'Profile' tab and select 'Climbs'</li>
+                  <li class="flex gap-2"><span class="text-[#5ba3c7] font-medium">2.</span> Select a published set with few ascents and under 5 stars and log an ascent, giving 5 stars</li>
+                  <li class="flex gap-2"><span class="text-[#5ba3c7] font-medium">3.</span> Observe how the rating updates in the 'Climbs' tab</li>
                 </ol>
               </div>
               <div>
@@ -529,17 +530,17 @@
   <section id="suggestions" class="relative z-10 py-20 sm:py-32 border-t border-zinc-800/50">
     <div class="max-w-6xl mx-auto px-6">
       <div class="fade-in mb-12 sm:mb-16">
-        <p class="text-orange-400 font-medium mb-2 tracking-wide uppercase text-sm">Feature Improvements</p>
+        <p class="text-[#5ba3c7] font-medium mb-2 tracking-wide uppercase text-sm">Feature Improvements</p>
         <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">Suggestions for Improvement</h2>
         <p class="text-zinc-400 mt-4 max-w-2xl">Based on my experience with the app and knowledge of the climbing community, here are opportunities to enhance the user experience.</p>
       </div>
 
       <div class="grid md:grid-cols-2 gap-6">
-        <!-- Suggestion 1: Hold Search (New) -->
+        <!-- Suggestion 1: Hold Search -->
         <div class="fade-in suggestion-card">
           <div class="flex items-start gap-4">
-            <div class="w-12 h-12 bg-orange-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-orange-400">
+            <div class="w-12 h-12 bg-[#4188b1]/10 rounded-xl flex items-center justify-center flex-shrink-0">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-[#5ba3c7]">
                 <circle cx="11" cy="11" r="8"/>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"/>
               </svg>
@@ -554,8 +555,8 @@
         <!-- Suggestion 2: Rest Timer -->
         <div class="fade-in suggestion-card">
           <div class="flex items-start gap-4">
-            <div class="w-12 h-12 bg-orange-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-orange-400">
+            <div class="w-12 h-12 bg-[#4188b1]/10 rounded-xl flex items-center justify-center flex-shrink-0">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-[#5ba3c7]">
                 <circle cx="12" cy="12" r="10"/>
                 <polyline points="12,6 12,12 16,14"/>
               </svg>
@@ -570,8 +571,8 @@
         <!-- Suggestion 3: Achievement System -->
         <div class="fade-in suggestion-card">
           <div class="flex items-start gap-4">
-            <div class="w-12 h-12 bg-orange-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-orange-400">
+            <div class="w-12 h-12 bg-[#4188b1]/10 rounded-xl flex items-center justify-center flex-shrink-0">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-[#5ba3c7]">
                 <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26 12,2"/>
               </svg>
             </div>
@@ -585,8 +586,8 @@
         <!-- Suggestion 4: Apple Watch Companion -->
         <div class="fade-in suggestion-card">
           <div class="flex items-start gap-4">
-            <div class="w-12 h-12 bg-orange-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-orange-400">
+            <div class="w-12 h-12 bg-[#4188b1]/10 rounded-xl flex items-center justify-center flex-shrink-0">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-[#5ba3c7]">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
               </svg>
             </div>
@@ -596,23 +597,22 @@
             </div>
           </div>
         </div>
-		
-		<div class="fade-in suggestion-card">
-  <div class="flex items-start gap-4">
-    <div class="w-12 h-12 bg-orange-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-orange-400">
-        <!-- U-turn / History Arrow Icon -->
-        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
-        <path d="M3 3v5h5"/>
-      </svg>
-    </div>
-    <div>
-      <h3 class="font-semibold text-lg mb-2">Recently Displayed Climbs</h3>
-      <p class="text-zinc-400 text-sm leading-relaxed">The 'recently displayed' section in the 'Home' tab is nice, but currently has limited functionality and only shows logged climbs. A feature the old app was always missing is a list of every single climb you put up on the board in each session, whether you logged an ascent or not. This would be useful for projecting, where you put up the same set many sessions in a row but might never log an ascent.</p>
-    </div>
-  </div>
-</div>
-		
+
+        <!-- Suggestion 5: Recently Displayed Climbs -->
+        <div class="fade-in suggestion-card">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-[#4188b1]/10 rounded-xl flex items-center justify-center flex-shrink-0">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-[#5ba3c7]">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                <path d="M3 3v5h5"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-semibold text-lg mb-2">Recently Displayed Climbs</h3>
+              <p class="text-zinc-400 text-sm leading-relaxed">The 'recently displayed' section in the 'Home' tab is nice, but currently has limited functionality and only shows logged climbs. A feature the old app was always missing is a list of every single climb you put up on the board in each session, whether you logged an ascent or not. This would be useful for projecting, where you put up the same set many sessions in a row but might never log an ascent.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -621,7 +621,7 @@
   <section id="contact" class="relative z-10 py-20 sm:py-32 border-t border-zinc-800/50">
     <div class="max-w-6xl mx-auto px-6">
       <div class="fade-in text-center max-w-2xl mx-auto">
-        <p class="text-orange-400 font-medium mb-2 tracking-wide uppercase text-sm">Let's Work Together</p>
+        <p class="text-[#5ba3c7] font-medium mb-2 tracking-wide uppercase text-sm">Let's Work Together</p>
         <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-6">Ready to Improve the Kilter Board Experience</h2>
         <p class="text-zinc-400 text-lg mb-8 leading-relaxed">With my experience in troubleshooting, eye for detail, and passion for climbing, I can help deliver a polished, reliable experience for your users.</p>
         
@@ -629,14 +629,14 @@
           <p class="text-zinc-300 mb-4 font-medium">Anthony Leong</p>
           <p class="text-zinc-500 mb-6">Dedicated Kilter Climber</p>
           <div class="flex flex-wrap justify-center gap-4">
-            <a href="mailto:your.email@example.com" class="btn-primary inline-flex items-center gap-2">
+            <a href="mailto:alewisleong@gmail.com" class="btn-primary inline-flex items-center gap-2">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
                 <polyline points="22,6 12,13 2,6"/>
               </svg>
               alewisleong@gmail.com
             </a>
-            <a href="https://github.com/doublekunzite" target="_blank" rel="noopener noreferrer" class="px-6 py-3 border border-zinc-700 rounded-lg text-zinc-300 hover:border-orange-500 hover:text-orange-400 transition-all font-medium inline-flex items-center gap-2" style="font-family: 'Space Grotesk', sans-serif;">
+            <a href="https://github.com/doublekunzite" target="_blank" rel="noopener noreferrer" class="px-6 py-3 border border-zinc-700 rounded-lg text-zinc-300 hover:border-[#4188b1] hover:text-[#5ba3c7] transition-all font-medium inline-flex items-center gap-2" style="font-family: 'Space Grotesk', sans-serif;">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
               </svg>
@@ -807,7 +807,7 @@
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             animateCounter(bugCountEl, 5, 1500);
-            animateCounter(suggestionCountEl, 4, 1500); // Updated to 4
+            animateCounter(suggestionCountEl, 5, 1500);
             counterObserver.disconnect();
           }
         });
